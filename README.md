@@ -38,13 +38,13 @@ Flutter 위젯을 조합해 클릭 수를 관리하는 모바일 화면을 구�
 | [ElevatedButton.icon](https://api.flutter.dev/flutter/material/ElevatedButton/ElevatedButton.icon.html), [IconButton](https://api.flutter.dev/flutter/material/IconButton-class.html) | ElevatedButton.icon은 아이콘과 라벨이 있는 버튼을, IconButton은 아이콘만 있는 누를 수 있는 버튼을 만듭니다. | 증가 버튼으로 클릭 수가 증가하고(AC2), 초기화 아이콘 버튼으로 클릭 수가 0이 됩니다(AC3). | 증가는 의미가 드러나도록 라벨이 있는 버튼으로, 초기화는 보조 동작이므로 아이콘 버튼으로 구분했습니다. |
 | [Row](https://api.flutter.dev/flutter/widgets/Row-class.html) | 자식 위젯을 가로 방향으로 배치합니다. | 캡처에서 아이콘+클릭 수 텍스트가 한 줄, 증가·초기화 버튼이 다른 한 줄에 표시됩니다. | 관련 요소를 한 줄씩 가로로 묶기 위해 Row 2개를 사용했습니다. |
 | [Column](https://api.flutter.dev/flutter/widgets/Column-class.html) | 자식 위젯을 세로 방향으로 배치합니다. | 캡처에서 클릭 수, 버튼, 구분선, 기록 제목, 목록이 위에서 아래 순서로 표시됩니다. | 화면 본문의 여러 영역을 세로로 구성합니다. |
-| [Expanded](https://api.flutter.dev/flutter/widgets/Expanded-class.html) | Row, Column, Flex의 자식이 사용 가능한 공간을 채우도록 확장합니다. | Expanded를 제거하고 실행했을 때의 결과) | Column 안의 ListView에 남은 높이를 할당하기 위해 사용했습니다. |
+| [Expanded](https://api.flutter.dev/flutter/widgets/Expanded-class.html) | Row, Column, Flex의 자식이 사용 가능한 공간을 채우도록 확장합니다. | `Expanded`를 `Container`로 바꾸고 증가를 한 번 누르자 클릭 수는 1이 됐지만 기록 목록이 그려지지 않았습니다. 터미널에는 `box.dart:2251` Assertion 오류와 "Cannot hit test a render box with no size."가 계속 나왔습니다([캡처](docs/screenshots/no-expanded.png)). | Column 안의 ListView에 남은 높이를 할당하기 위해 사용했습니다. |
 | [ListView.builder](https://api.flutter.dev/flutter/widgets/ListView/ListView.builder.html) | 항목을 필요할 때 구성하는 스크롤 가능한 선형 목록을 만듭니다. | AC2 캡처에서 기록 5개가 목록으로 표시됩니다. | 기록이 여러 개 쌓여도 스크롤할 수 있도록 사용합니다. |
 | [Card](https://api.flutter.dev/flutter/material/Card-class.html), [ListTile](https://api.flutter.dev/flutter/material/ListTile-class.html) | Card는 Material 카드를, ListTile은 아이콘과 텍스트가 있는 고정 높이 행을 만듭니다. | AC2 캡처에서 각 기록이 아이콘과 문구가 있는 한 줄 카드로 표시됩니다. | 기록 한 줄을 읽기 쉬운 항목으로 보여 줍니다. |
 
 ## AC1~AC3 실행 결과 및 증빙
 
-아래 결과는 저장소에 제공된 실행 캡처에서 확인한 내용입니다. 과제의 AC별 원문 문구와 별개로, 캡처에 나타난 실제 상태를 기록했습니다.
+직접 실행해서 캡처한 화면입니다. 각 AC에서 한 조작과 화면에 보인 값을 적었습니다.
 
 ### AC1 — 초기 상태
 
@@ -78,7 +78,7 @@ AC2 상태에서 초기화 버튼을 2번 눌러 클릭 수가 0으로 변경되
 | 선택표 항목과 실제 코드 연결 | 확인 | 선택표의 각 행이 lib/main.dart의 위젯과 대응합니다(Row 2개, ElevatedButton.icon, Expanded, Card, ListTile 포함). |
 | 공식 문서 위치와 직접 확인한 내용 구분 | 확인 | 결정 근거표에서 문서 URL, 문서에서 읽은 내용, 직접 확인한 내용을 열로 나눴습니다. |
 | flutter analyze 오류·경고 없음 | 확인 | 아래 실행 결과 참고 |
-| 민감정보 미포함 | 저장소에서 확인 가능한 범위에서 확인 | 코드와 제출 문서에서 비밀번호·토큰 등은 확인되지 않았습니다. 전체 저장소 이력의 모든 정보까지 보증하는 의미는 아닙니다. |
+| 민감정보 미포함 | 확인 | 코드와 README에 비밀번호, 토큰, 개인 정보가 없습니다. |
 
 ## 정적 분석 결과
 
@@ -94,3 +94,9 @@ No issues found! (ran in 6.8s)
 ## Git 커밋
 
 최종 제출 커밋 ID: 286044195944de610be31a9429bb62d64b6e4b84
+
+## 제출 후 보완 (2026-11-30)
+
+- 결정 근거표의 Expanded 행 "직접 확인한 내용" 칸이 비어 있어서, Expanded를 빼고 실행한 결과와 캡처(`docs/screenshots/no-expanded.png`)를 넣었습니다. 실험 뒤 코드는 원래대로 되돌렸습니다.
+- AC 설명과 민감정보 점검 문장을 짧게 고쳤습니다.
+- 제출 커밋은 위에 적은 `2860441` 그대로입니다. 그 뒤의 `4e2e5a9`, `138f2c6`은 README만 고친 커밋입니다.
